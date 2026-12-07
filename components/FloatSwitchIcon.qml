@@ -48,6 +48,7 @@ Item {
 
             onClicked: {
                 console.log("Float Switch ", root.floatswitchdeviceName, " Clicked")
+                console.log("Service Name ", root.floatswitchserviceString, " Clicked")
             }
         }
 
