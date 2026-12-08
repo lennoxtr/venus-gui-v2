@@ -48,6 +48,7 @@ Item {
 
             onClicked: {
                 console.log("Float Switch ", root.floatswitchdeviceName, " Clicked")
+                console.log("Float Switch ", root.floatswitchserviceString, " Clicked")
             }
         }
 
@@ -127,7 +128,7 @@ Item {
 	    KeyNavigationHighlight.margins: -(4 * Theme.geometry_button_border_width)
         onClicked: {
             console.log("Acknowledged ", root.floatswitchdeviceName)
-            NotificationModel.acknowledge(root.floatswitchnotificationModelId)
+            console.log("Service: ", root.floatswitchserviceString)
         }
     }
 }
