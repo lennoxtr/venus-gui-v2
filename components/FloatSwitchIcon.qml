@@ -4,21 +4,18 @@ import Victron.VenusOS
 
 Item {
     id: root
+    property string floatswitchserviceString
+    property string floatswitchdeviceName
+    property int floatswitchnotificationModelId
 
-    required property string serviceString
-    required property string deviceName
-    required property int notificationModelId
-
-    required property Image fillTarget
+    required property Item fillTarget
     required property string imgsource
     required property var imgCoordsScaling
     required property var btnCoordsScaling
-    required property real imgWidth
+
+    required property real img_width
     
     anchors.fill: fillTarget
-
-    readonly property real imgLeft: (fillTarget.width  - fillTarget.paintedWidth)  / 2
-    readonly property real imgTop:  (fillTarget.height - fillTarget.paintedHeight) / 2
 
     Rectangle {
         id: buttonConnector
@@ -39,19 +36,18 @@ Item {
     Image {
         id: floatSwitchImage
         source: root.imgsource
-        width: root.imgWidth
-        height: width
-        fillMode: Image.PreserveAspectFit
-        x: root.imgLeft + root.imgCoordsScaling.x * root.fillTarget.paintedWidth  - width  / 2
-        y: root.imgTop  + root.imgCoordsScaling.y * root.fillTarget.paintedHeight - height / 2
+
+        width: img_width
+        height: floatSwitchImage.width
+        x: root.imgCoordsScaling.x * root.width - width/2
+        y: root.imgCoordsScaling.y * root.height - height/2
         mipmap: true
 
         MouseArea {
             anchors.fill: parent
 
             onClicked: {
-                console.log("Float Switch ", root.deviceName, " Clicked")
-                console.log("Service Name ", root.serviceString, " Clicked")
+                console.log("Float Switch ", root.floatswitchdeviceName, " Clicked")
             }
         }
 
@@ -90,7 +86,7 @@ Item {
         Rectangle {
             id: circle
             anchors.centerIn: parent
-            width: root.imgWidth * 1.45
+            width: root.img_width * 1.45
             height: width
             radius: width / 2
             color: "white"
@@ -122,16 +118,16 @@ Item {
 	    borderWidth: 0
 	    icon.source: "qrc:/images/icon_alarm_snooze_24.svg"
 
-        x: root.imgLeft + root.btnCoordsScaling.x * root.fillTarget.paintedWidth  - width  / 2
-        y: root.imgTop  + root.btnCoordsScaling.y * root.fillTarget.paintedHeight - height / 2
+        x: root.btnCoordsScaling.x * root.width - width/2
+        y: root.btnCoordsScaling.y * root.height - height/2
 	            
-        text: root.deviceName
+        text: root.floatswitchdeviceName
 
 	    // ensure highlight border can be seen against critical backgroundColor
 	    KeyNavigationHighlight.margins: -(4 * Theme.geometry_button_border_width)
         onClicked: {
-            console.log("Acknowledged ", root.deviceName)
-            console.log("Service: ", root.serviceString)
+            console.log("Acknowledged ", root.floatswitchdeviceName)
+            NotificationModel.acknowledge(root.floatswitchnotificationModelId)
         }
     }
 }

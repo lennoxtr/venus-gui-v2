@@ -5,6 +5,8 @@ import Victron.VenusOS
 Popup {
     id: root
 
+    property bool animationEnabled: Global.animationEnabled
+
     readonly property real sideSpace: Theme.geometry_page_content_horizontalMargin
     readonly property real topSpace: Theme.geometry_statusBar_height
     readonly property real bottomSpace: Theme.geometry_toastNotification_highlightWidth
@@ -19,11 +21,18 @@ Popup {
     closePolicy: Popup.NoAutoClose
 
 
-    readonly property var locations: ({
-        "com.victronenergy.digitalinput.input_1": { icon: Qt.point(0.67, 0.65), button: Qt.point(0.75, 0.92) },
-        "com.victronenergy.digitalinput.input_2": { icon: Qt.point(0.44, 0.65), button: Qt.point(0.55, 0.10) },
-        "com.victronenergy.digitalinput.input_3": { icon: Qt.point(0.20, 0.63), button: Qt.point(0.28, 0.92) },
-        "com.victronenergy.digitalinput.input_4": { icon: Qt.point(0.12, 0.65), button: Qt.point(0.20, 0.10) }
+    readonly property var floatSwitchLocationsScaling: ({
+        "com.victronenergy.digitalinput.input_1":   { x: 0.67, y: 0.65},
+        "com.victronenergy.digitalinput.input_2":  { x: 0.44, y: 0.65},
+        "com.victronenergy.digitalinput.input_3":     { x: 0.2, y: 0.63},
+        "com.victronenergy.digitalinput.input_4":     { x: 0.12, y: 0.65}
+    })
+
+    readonly property var acknowledgeButtonLocationsScaling: ({
+        "com.victronenergy.digitalinput.input_1":   { x: 0.75, y: 0.92},
+        "com.victronenergy.digitalinput.input_2":  { x: 0.55, y: 0.1},
+        "com.victronenergy.digitalinput.input_3":     { x: 0.28, y: 0.92},
+        "com.victronenergy.digitalinput.input_4":     { x: 0.2, y: 0.1}
     })
 
     background: Rectangle {
@@ -31,14 +40,15 @@ Popup {
         border.color: "black"
         border.width: 3
         radius: Theme.geometry_toastNotification_radius * 3
+        layer.enabled: true
     }
 
     contentItem: Item {
         Image {
-            id: vesselImage
+            id: background
             anchors.fill: parent
             source: "qrc:/images/vessel_ga.png"
-            fillMode: Image.PreserveAspectFit
+            fillMode: Image.PreserveAspectCrop
             opacity: 0.5
             mipmap: true
         }
@@ -48,17 +58,20 @@ Popup {
         model: FloatSwitchModel
  
         delegate: FloatSwitchIcon {
+            required property string serviceString
+            required property string deviceName
+            required property int notificationModelId
 
-            readonly property var loc: root.locations[serviceString]
-            visible: loc !== undefined
-            fillTarget: vesselImage
-
-            imgCoordsScaling: loc ? loc.icon : Qt.point(0, 0)
-            btnCoordsScaling: loc ? loc.button : Qt.point(0, 0)
-
-            imgWidth: 0.05 * vesselImage.paintedWidth
+            floatswitchserviceString: serviceString
+            floatswitchdeviceName: deviceName
+            floatswitchnotificationModelId: notificationModelId
+            
+            fillTarget: background
             imgsource: "qrc:/images/float_switch.png"
-
+            img_width: 0.05 *  root.width
+            
+            imgCoordsScaling: root.floatSwitchLocationsScaling[serviceString] || ({ x: 0, y: 0 })
+            btnCoordsScaling: root.acknowledgeButtonLocationsScaling[serviceString] || ({ x: 0, y: 0 })
         }
     }
 }
