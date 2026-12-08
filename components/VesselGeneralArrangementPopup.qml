@@ -22,17 +22,19 @@ Popup {
 
 
     readonly property var floatSwitchLocationsScaling: ({
-        "com.victronenergy.digitalinput.input_1":   { x: 0.67, y: 0.65},
-        "com.victronenergy.digitalinput.input_2":  { x: 0.44, y: 0.65},
-        "com.victronenergy.digitalinput.input_3":     { x: 0.2, y: 0.63},
-        "com.victronenergy.digitalinput.input_4":     { x: 0.12, y: 0.65}
+        "com.victronenergy.digitalinput.input_1":   { x: 0.44, y: 0.65}, // Wheelhouse (Low)
+        "com.victronenergy.digitalinput.input_2":  { x: 0.2, y: 0.65}, // Engine Bay (High)
+        "com.victronenergy.digitalinput.input_3":     { x: 0.12, y: 0.65}, // Engine Bay (Low)
+        "com.victronenergy.digitalinput.HQ2546MWNQX_input_1": { x: 0.67, y: 0.65 }, // Server Room (Low)
+        "com.victronenergy.digitalinput.HQ2546MWNQX_input_2": { x: 0.7, y: 0.65 }, // Server Room (High)
     })
 
     readonly property var acknowledgeButtonLocationsScaling: ({
-        "com.victronenergy.digitalinput.input_1":   { x: 0.75, y: 0.92},
-        "com.victronenergy.digitalinput.input_2":  { x: 0.55, y: 0.1},
-        "com.victronenergy.digitalinput.input_3":     { x: 0.28, y: 0.92},
-        "com.victronenergy.digitalinput.input_4":     { x: 0.2, y: 0.1}
+        "com.victronenergy.digitalinput.input_1":   { x: 0.55, y: 0.1}, // Wheelhouse (Low)
+        "com.victronenergy.digitalinput.input_2":  { x: 0.28, y: 0.92}, // Engine Bay (High)
+        "com.victronenergy.digitalinput.input_3":     { x: 0.2, y: 0.1}, // Engine Bay (Low)
+        "com.victronenergy.digitalinput.HQ2546MWNQX_input_1": { x: 0.75, y: 0.92 }, // Server Room (Low)
+        "com.victronenergy.digitalinput.HQ2546MWNQX_input_2": { x: 0.8, y: 0.1 }, // Server Room (High)
     })
 
     background: Rectangle {
