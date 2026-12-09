@@ -133,6 +133,7 @@ FocusScope {
 
 	Breadcrumbs {
 		id: breadcrumbs
+		visible: !alarmButton.visible
 
 		anchors {
 			top: parent.top

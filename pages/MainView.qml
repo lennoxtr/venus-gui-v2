@@ -19,8 +19,7 @@ FocusScope {
 			: (pageStack.currentPage ?? swipeView?.currentItem ?? null)
 	readonly property alias cardsLoader: cardsLoader
 
-	readonly property bool notificationButtonsEnabled: (currentPage?.url?.endsWith("NotificationsPage.qml") ?? false)
-			&& (Global.notifications?.silenceAlarmVisible ?? false)
+	readonly property bool notificationButtonsEnabled: (Global.notifications?.silenceAlarmVisible ?? false)
 
 	property alias navBarAnimatingOut: animateNavBarOut.running
 
