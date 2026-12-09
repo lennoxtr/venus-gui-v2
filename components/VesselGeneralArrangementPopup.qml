@@ -22,8 +22,8 @@ Popup {
         "com.victronenergy.digitalinput.input_1":   { x: 0.44, y: 0.65}, // Wheelhouse (Low)
         "com.victronenergy.digitalinput.input_2":  { x: 0.2, y: 0.65}, // Engine Bay (High)
         "com.victronenergy.digitalinput.input_3":     { x: 0.12, y: 0.65}, // Engine Bay (Low)
-        "com.victronenergy.digitalinput.HQ2546MWNQX_input_1": { x: 0.67, y: 0.65 }, // Server Room (Low)
-        "com.victronenergy.digitalinput.HQ2546MWNQX_input_2": { x: 0.7, y: 0.65 }, // Server Room (High)
+        "com.victronenergy.digitalinput.HQ2546MWNQX_input_1": { x: 0.65, y: 0.65 }, // Server Room (Low)
+        "com.victronenergy.digitalinput.HQ2546MWNQX_input_2": { x: 0.72, y: 0.65 }, // Server Room (High)
     })
 
     readonly property var acknowledgeButtonLocationsScaling: ({

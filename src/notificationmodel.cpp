@@ -396,18 +396,23 @@ void NotificationModel::addAssociatedEntry(NotificationSlot *slot, bool isNew)
 	endInsertRows();
 	Q_EMIT countChanged();
 	Q_EMIT added(entry.modelId);
+	qDebug() << "Added 1 notification";
 
 	switch (entry.type) {
 		case Enums::Notification_Alarm:
 			if (entry.active) {
 				m_activeAlarms += 1;
 				Q_EMIT activeAlarmsChanged();
+				qDebug() << "Active alarm increase by 1";
+				
 			}
 			if (!entry.acknowledged) {
 				m_unacknowledgedAlarms += 1;
 				Q_EMIT unacknowledgedAlarmsChanged();
 				Q_EMIT unacknowledgedFloatSwitchAlarmsChanged();
 			}
+			qDebug() << "No. of active alarm: " << activeAlarms();
+			qDebug() << "No. of unacknowledged alarm: " << unacknowledgedAlarms();
 			break;
 		case Enums::Notification_Warning:
 			if (entry.active) {
