@@ -5,8 +5,6 @@ import Victron.VenusOS
 Popup {
     id: root
 
-    property bool animationEnabled: Global.animationEnabled
-
     readonly property real sideSpace: Theme.geometry_page_content_horizontalMargin
     readonly property real topSpace: Theme.geometry_statusBar_height
     readonly property real bottomSpace: Theme.geometry_toastNotification_highlightWidth
@@ -19,7 +17,6 @@ Popup {
 
     modal: false
     closePolicy: Popup.NoAutoClose
-
 
     readonly property var floatSwitchLocationsScaling: ({
         "com.victronenergy.digitalinput.input_1":   { x: 0.44, y: 0.65}, // Wheelhouse (Low)

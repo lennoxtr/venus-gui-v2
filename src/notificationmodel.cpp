@@ -373,6 +373,7 @@ void NotificationModel::addAssociatedEntry(NotificationSlot *slot, bool isNew)
 						case Enums::Notification_Alarm:
 							m_unacknowledgedAlarms -= 1;
 							Q_EMIT unacknowledgedAlarmsChanged();
+							Q_EMIT unacknowledgedFloatSwitchAlarmsChanged();
 							break;
 						case Enums::Notification_Warning:
 							m_unacknowledgedWarnings -= 1;
@@ -919,6 +920,7 @@ bool NotificationModel::removeRow(int row)
 			case static_cast<int>(Enums::Notification_Alarm):
 				m_unacknowledgedAlarms -= 1;
 				Q_EMIT unacknowledgedAlarmsChanged();
+				Q_EMIT unacknowledgedFloatSwitchAlarmsChanged();
 				break;
 			case static_cast<int>(Enums::Notification_Warning):
 				m_unacknowledgedWarnings -= 1;
@@ -1238,7 +1240,7 @@ void ToastModel::init() {
 	m_data.clear();
 
 	for (const notificationData& notification : existing_notification) {
-		if (!notification.acknowledged)
+		if (notification.acknowledged)
             continue;
 
         if (notification.service.contains(QStringLiteral("digitalinput")))
@@ -1370,7 +1372,7 @@ void FloatSwitchModel::init() {
 	m_data.clear();
 
 	for (const notificationData& notification : existing_notification) {
-		if (!notification.acknowledged)
+		if ( notification.acknowledged)
             continue;
 
         if (!notification.service.contains(QStringLiteral("digitalinput")))
