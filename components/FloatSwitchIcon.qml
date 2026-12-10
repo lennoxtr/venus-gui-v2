@@ -111,7 +111,7 @@ Item {
 		bottomInset: Theme.geometry_statusBar_spacing
 
 	    leftPadding: Theme.geometry_silenceAlarmButton_horizontalPadding
-	    //rightPadding: Theme.geometry_silenceAlarmButton_horizontalPadding
+	    rightPadding: Theme.geometry_silenceAlarmButton_horizontalPadding
 	    defaultBackgroundHeight: Theme.geometry_notificationsPage_snoozeButton_height
 	            
         flat: false

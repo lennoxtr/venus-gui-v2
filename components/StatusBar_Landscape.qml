@@ -133,7 +133,7 @@ FocusScope {
 
 	Breadcrumbs {
 		id: breadcrumbs
-		visible: !alarmButton.visible || !notificationButton.visible
+		visible: !alarmButton.visible
 
 		anchors {
 			top: parent.top
@@ -245,7 +245,7 @@ FocusScope {
 
 		// The notificationButton should always be shown, even when the page is not interactive
 		opacity: 1
-		visible: !breadcrumb.visible && (Global.notifications?.statusBarNotificationIconVisible ?? false)
+		visible: (Global.notifications?.statusBarNotificationIconVisible ?? false) && !breadcrumb.visible
 
 		color: Global.notifications?.statusBarNotificationIconColor ?? "transparent"
 		icon.source: Global.notifications?.statusBarNotificationIconSource ?? ""
