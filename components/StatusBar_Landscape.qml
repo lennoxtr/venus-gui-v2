@@ -245,7 +245,7 @@ FocusScope {
 
 		// The notificationButton should always be shown, even when the page is not interactive
 		opacity: 1
-		visible: (Global.notifications?.statusBarNotificationIconVisible ?? false)
+		visible: !breadcrumb.visible && (Global.notifications?.statusBarNotificationIconVisible ?? false)
 
 		color: Global.notifications?.statusBarNotificationIconColor ?? "transparent"
 		icon.source: Global.notifications?.statusBarNotificationIconSource ?? ""

@@ -117,7 +117,6 @@ Item {
         flat: false
 	    backgroundColor: Theme.color_critical_background
 	    borderWidth: 0
-	    icon.source: "qrc:/images/icon_alarm_snooze_24.svg"
 
         x: root.btnCoordsScaling.x * root.width - width/2
         y: root.btnCoordsScaling.y * root.height - height/2
